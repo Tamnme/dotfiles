@@ -71,6 +71,11 @@
             "type": "command",
             "command": "jq -r '.tool_input.command // empty' | grep -qE 'rm -(rf|fr) (/|~|\\$HOME)([^a-zA-Z0-9_-]|$)|git push.*--force.*(main|master)|chmod -R 777|> ?/dev/sd|dd if=|mkfs' && { echo 'Blocked by dangerous-bash guard. Do not retry a variant; confirm with the user first.' >&2; exit 2; } || exit 0",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/shell-guard.sh",
+            "timeout": 5
           }
         ]
       },
