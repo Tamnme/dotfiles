@@ -2,11 +2,14 @@
 
 Verified friction points. Each one has cost retries in a real session.
 
-- **Create files with the Write tool, not Bash heredocs.** Bash-based file writes get
-  blocked; Write does not.
-- **The host is macOS — GNU-only flags fail.** No `mv -T`, no bare `sed -i` (BSD `sed`
-  requires an extension argument, e.g. `sed -i ''`). Prefer the dedicated file tools over
-  in-place stream editing.
+Mechanical mistakes are blocked by `hooks/shell-guard.sh` (PreToolUse on Bash), not
+listed here: bare `sed -i`, unquoted globs in flag values, `git add -A`, backticks in a
+double-quoted `-m`, `&` inside a `run_in_background` call, and `/usr/bin/<x>` paths that
+do not exist. Its block message says what to do instead. Run
+`hooks/shell-guard.test.sh` after editing it.
+
+- **The host is macOS — GNU-only flags fail.** No `mv -T`. Prefer the dedicated file tools
+  over in-place stream editing.
 - **WiFi SSID**: `system_profiler SPAirPortDataType`. The old `getairportnetwork` /
   `airport` interfaces are gone.
 - **The Bash tool runs zsh, not fish.** The interactive shell is fish, so fish quoting and
@@ -18,14 +21,6 @@ Verified friction points. Each one has cost retries in a real session.
   bulk `sed` loop printed a plausible-looking file list, modified nothing, and only a stray
   "File name too long" gave it away. Verify a bulk edit actually changed files — never
   trust the loop's own output as evidence.
-- **Quote glob patterns passed as flag values — `--include='*.md'`, not `--include=*.md`.**
-  zsh expands the bare pattern against the cwd, finds no match, and aborts the command
-  before it runs: `(eval):1: no matches found: --include=*.md`. grep never executes, and the
-  error reads like "no results" rather than "your command did not run". Separate failure
-  mode from the word-splitting note above, and it cost five retries in one session across
-  `*.md`, `*.py`, `*.sh` and `*.yml`.
-- **`git add -A` after a bulk refactor sweeps in scratch.** Stage explicit paths when the
-  repo has known-untracked scratch directories; `-A` ignores the rule you just read.
 - **`cd` explicitly.** The working directory persists between Bash calls, but shell state
   (env vars, functions) does not, and a compound `cd` can trip a permission prompt.
 - **rtk rewrites `git`/`grep` and its compact output cannot be trusted for exact values.**
@@ -68,20 +63,6 @@ Verified friction points. Each one has cost retries in a real session.
   curl blocked, then `fetch()` 403 on all 8, then
   `gh api repos/<r>/releases/latest --jq` answered every one in a single call. The
   authenticated CLI was available the whole time.
-- **Do not background inside a backgrounded Bash call.** A `run(){ cmd & }` loop plus `wait`
-  in a `run_in_background` call is killed silently — the children die and leave zero-byte
-  output files with no error and no non-zero exit. Precedent: six agy searches launched that
-  way all produced 0 bytes; relaunching them as six separate harness background tasks worked.
-  One background task per command.
-
-- **Backticks inside a double-quoted zsh argument are command-substituted.** A commit
-  message written as ``-m "… `on` over slaves that are `[fixed]` …"`` silently lost both
-  backticked words and printed "command not found: on". Use SINGLE quotes for any message
-  or argument containing code spans — commit bodies citing flags and identifiers are the
-  usual victim, and the damage is only visible afterwards in `git log`.
-- **The `/usr/bin/` prefix habit does not generalise.** It is right for `git` and `grep`
-  (rtk rewrites those), but `/usr/bin/cat` does not exist here — it exits 127 and takes the
-  rest of a compound command with it. Prefix only what rtk actually intercepts.
 - **Short command names are probably aliases.** `k()` fails to define with "defining
   function based on alias". Pick an unambiguous name for a throwaway wrapper function.
 - **Piping a script to `tail`/`head` reports the PIPE's exit code, not the script's.** A
