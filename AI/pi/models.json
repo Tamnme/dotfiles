@@ -1,0 +1,107 @@
+{
+  "providers": {
+    "omni": {
+      "baseUrl": "https://omniroute.cloudaz.io/v1",
+      "api": "omni-prompt-tools",
+      "apiKey": "${OMNI_API_KEY}",
+      "models": [
+        {
+          "id": "cc/claude-fable-5-2",
+          "name": "Claude Fable 5 2",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "cc/claude-haiku-5-5",
+          "name": "Claude Haiku 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "cc/claude-opus-5-5",
+          "name": "Claude Opus 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "cc/claude-sonnet-5-5",
+          "name": "Claude Sonnet 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "claude/claude-fable-5-2",
+          "name": "Fable 5 2",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "claude/claude-haiku-5-5",
+          "name": "Haiku 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "claude/claude-opus-5-5",
+          "name": "Opus 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
+          "id": "claude/claude-sonnet-5-5",
+          "name": "Sonnet 5 5",
+          "api": "omni-prompt-tools",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        }
+      ]
+    }
+  }
+}
