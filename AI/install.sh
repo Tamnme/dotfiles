@@ -28,5 +28,3 @@ link "$AI/skills" "$HOME/.pi/agent/skills"
 for f in settings.json mcp.json asterisk-tui.json extensions agents; do
   link "$AI/pi/$f" "$HOME/.pi/agent/$f"
 done
-
-link "$REPO/.agents" "$HOME/.agents" # skills CLI installs; ~/.claude/skills/* link here relatively
