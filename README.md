@@ -61,7 +61,7 @@ Use the `--impure` flag with `nix` commands to enable this detection.
    ```bash
    HOSTNAME=$(hostname -s) darwin-rebuild switch --flake . --impure
    ```
-4. AI harnesses (Claude Code, Pi, Antigravity): `AI/install.sh`, then `claude` / `pi` `/login` and export `OMNI_API_KEY` if using Pi's `omni` provider. Links `~/.claude/*`, `~/.pi/agent/*`, `~/.gemini/config/*`, and `~/.agents` into this repo and installs plugins/packages. Not synced: credentials (`auth.json`), `settings.local.json`, `trust.json`, history, sessions, memory.
+4. AI harnesses (Claude Code, Pi, Antigravity): `AI/install.sh`, then `claude` / `pi` `/login`. Links `~/.claude/*`, `~/.pi/agent/*`, `~/.gemini/config/*`, and `~/.agents` into this repo and installs plugins/packages. Not synced: credentials (`auth.json`), `models.json`, `settings.local.json`, `trust.json`, history, sessions, memory.
 
 ### Fish Shell Setup
 After `darwin-rebuild switch` installs fish via Homebrew, finish the per-user setup:

@@ -23,7 +23,7 @@ done
 mkdir -p "$HOME/.pi/agent"
 link "$AI/commands" "$HOME/.pi/agent/prompts"
 link "$AI/skills" "$HOME/.pi/agent/skills"
-for f in settings.json mcp.json asterisk-tui.json models.json extensions agents; do
+for f in settings.json mcp.json asterisk-tui.json extensions agents; do
   link "$AI/pi/$f" "$HOME/.pi/agent/$f"
 done
 if command -v pi >/dev/null; then
