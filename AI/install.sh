@@ -18,7 +18,7 @@ link() { # link <src> <dst>
 }
 
 mkdir -p "$HOME/.claude"
-for f in CLAUDE.md RTK.md settings.json agents rules tools skills commands hooks; do
+for f in agents skills commands hooks; do
   link "$AI/$f" "$HOME/.claude/$f"
 done
 
