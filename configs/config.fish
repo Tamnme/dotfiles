@@ -107,3 +107,6 @@ command -q direnv; and direnv hook fish | source
 
 # Added by Antigravity CLI installer
 set -gx PATH "/Users/macos/.local/bin" $PATH
+
+# Pi
+fish_add_path "$HOME/.local/bin"

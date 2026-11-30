@@ -156,6 +156,16 @@
       "skillFolderHash": "16671491f6679ad9378f52604d3bc2415b4120c7",
       "installedAt": "2026-09-06T15:43:40.554Z",
       "updatedAt": "2026-09-06T15:43:40.554Z"
+    },
+    "simple-english": {
+      "source": "AminBlg/SimpleEnglish",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/AminBlg/SimpleEnglish.git",
+      "commit": "300432a9e4c473229a7049ab61b8ca2522d9214c",
+      "skillPath": "skills/simple-english/SKILL.md",
+      "skillFolderHash": "eba2e47f10a70079f422226a70102d50e259102a",
+      "installedAt": "2026-11-22T14:43:10.471Z",
+      "updatedAt": "2026-11-22T14:43:10.471Z"
     }
   },
   "dismissed": {

@@ -16,3 +16,8 @@ AI/skills/omarchy-app
 .agents/skills/omarchy-app
 AI/skills/.trash/
 AI/hooks/herdr-agent-state.sh
+# Ensure adapted Antigravity plugins are tracked even if a skill contains a docs/ subfolder
+!AI/agy/**
+
+# Python bytecode (Hermes plugins)
+__pycache__/

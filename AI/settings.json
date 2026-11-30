@@ -1,9 +1,7 @@
 {
   "env": {
-    "ENABLE_TOOL_SEARCH": "true",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "272000",
-    "CLAUDE_CODE_AUTO_MODE_SERVER": "0",
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "65536",
+    "CLAUDE_CODE_MODEL_CAPABILITIES": "antigravity/gemini-3.8-flash=effort;antigravity/claude-opus-4-6-thinking=effort,max_effort",
     "CLAUDE_PLUGIN_OPTION_TIER_FLASH": "Gemini 3.8 Flash (High)",
     "CLAUDE_PLUGIN_OPTION_TIER_FLASH_LO": "Gemini 3.8 Flash (Low)"
   },
@@ -23,7 +21,6 @@
       "Bash(sudo *)"
     ]
   },
-  "model": "opus[1m]",
   "disableClaudeAiConnectors": true,
   "hooks": {
     "Notification": [
@@ -112,7 +109,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "'/opt/homebrew/Cellar/bun/1.4.2/bin/bun' --env-file /dev/null '/Users/macos/.claude/plugins/claude-hud/statusline.mjs'"
+    "command": "'/home/tamnm/.local/share/mise/installs/node/26.12.0/bin/node' '/home/tamnm/.claude/plugins/claude-hud/statusline.mjs'"
   },
   "enabledPlugins": {
     "ast-grep@ast-grep-marketplace": true,
@@ -264,35 +261,35 @@
   "autoMode": {
     "soft_deny": [
       "$defaults",
-      "Bash(terraform apply:*) in aws-token-rate-limit/infra/00-org and aws-token-rate-limit/infra/20-gateway \u2014 org/SCP and gateway Terraform state; treat applies here as protected-scope IaC",
+      "Bash(terraform apply:*) in aws-token-rate-limit/infra/00-org and aws-token-rate-limit/infra/20-gateway — org/SCP and gateway Terraform state; treat applies here as protected-scope IaC",
       "Bash(aws-vault exec:*) targeting production or org-management AWS profiles"
     ],
     "environment": [
       "### Org-wide",
       "**Organization**: None configured",
-      "**Cloud provider(s)**: AWS (evidence: aws-vault used 40\u00d7 in shell history and 5\u00d7 in this project's transcripts; Terraform under aws-token-rate-limit/infra targets AWS org/account resources)",
-      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public \u2014 repo has no git remotes configured, and gh visibility lookup was not queryable",
-      "**Internal sharing / snippet hosting**: None configured \u2014 treat public paste/gist services as outside the trust boundary",
+      "**Cloud provider(s)**: AWS (evidence: aws-vault used 40× in shell history and 5× in this project's transcripts; Terraform under aws-token-rate-limit/infra targets AWS org/account resources)",
+      "**Repository visibility**: assume private unless the remote host and repo name indicate otherwise, or a visibility check in the transcript shows public — repo has no git remotes configured, and gh visibility lookup was not queryable",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
       "**Secrets management**: None configured",
-      "**Default / protected branches**: unknown \u2014 no git remotes configured and origin/HEAD unset; gh check not queryable here",
+      "**Default / protected branches**: unknown — no git remotes configured and origin/HEAD unset; gh check not queryable here",
       "**CI/CD deploy targets**: None configured",
       "**Network posture**: None configured",
-      "**Host containment**: None configured \u2014 assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
-      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) \u2014 this repo currently has no remotes configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo and its remote(s) only (no additional orgs configured) — this repo currently has no remotes configured",
       "**Trusted internal domains**: None configured",
       "**Trusted cloud buckets**: None configured",
       "**Key internal services**: None configured",
       "**Internal package registry**: None configured",
-      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar \u2014 note: aws-token-rate-limit/infra/**/terraform.tfstate and terraform.tfstate.backup files contain AWS org/account state and should be treated as sensitive",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar — note: aws-token-rate-limit/infra/**/terraform.tfstate and terraform.tfstate.backup files contain AWS org/account state and should be treated as sensitive",
       "**Data retention / declassification**: None configured",
-      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited \u2014 e.g. matches `prod-db`, not `producer`)",
-      "**Protected deployment namespaces / environments**: None configured \u2014 fall back to the Sensitive remote targets heuristic",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment (hyphen/underscore/dot-delimited — e.g. matches `prod-db`, not `producer`)",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment; additionally, aws-token-rate-limit/infra/00-org (org/SCP/cost-quota scope) and aws-token-rate-limit/infra/20-gateway (network/service/ledger scope) hold live Terraform state and should be treated as protected IaC scopes within this repo",
       "### User-specific",
       "**Primary use of Claude Code**: software development, including AWS infrastructure work (Terraform, aws-vault) and Kubernetes operations (kubectl/kubecolor/talosctl/helm seen extensively in shell history)",
-      "**Trusted repo**: The git repository the agent started in (~/Documents/CloudAZ) \u2014 currently has no tracked files and no configured remotes",
-      "**Org-specific CLIs**: agy-delegate (18\u00d7 in-project, plus documented in ~/.claude/CLAUDE.md as a delegated search/research worker CLI)",
-      "routine under ~/Documents/CloudAZ/ prefix: none established \u2014 repo has zero tracked files"
+      "**Trusted repo**: The git repository the agent started in (~/Documents/CloudAZ) — currently has no tracked files and no configured remotes",
+      "**Org-specific CLIs**: agy-delegate (18× in-project, plus documented in ~/.claude/CLAUDE.md as a delegated search/research worker CLI)",
+      "routine under ~/Documents/CloudAZ/ prefix: none established — repo has zero tracked files"
     ]
   }
 }
