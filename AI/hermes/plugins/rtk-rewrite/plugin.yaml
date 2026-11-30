@@ -1,0 +1,6 @@
+name: rtk-rewrite
+version: "0.1.0-dotfiles"
+description: Rewrite Hermes terminal commands through RTK before execution (returns a modify directive).
+author: RTK Contributors (dotfiles fork)
+provides_hooks:
+  - pre_tool_call

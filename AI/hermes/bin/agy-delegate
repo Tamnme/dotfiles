@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# agy-delegate for non-Claude harnesses (Hermes, plain shell).
+# The real script ships in the Claude Code antigravity plugin cache and is only on PATH inside
+# Claude Code; this shim finds the newest installed version and forwards to it.
+# Tier pins mirror AI/settings.json env (the plugin's built-in defaults point at models not on the plan).
+set -euo pipefail
+base="$HOME/.claude/plugins/cache/antigravity-for-claude-code/antigravity"
+ver_dir=$(ls -1d "$base"/*/ 2>/dev/null | sed 's:/$::' | sort -V | tail -n 1 || true)
+if [ -z "$ver_dir" ] || [ ! -x "$ver_dir/scripts/agy-delegate.sh" ]; then
+  echo "agy-delegate: antigravity plugin not installed under $base (run AI/install.sh to install Claude plugins)" >&2
+  exit 1
+fi
+export CLAUDE_PLUGIN_OPTION_TIER_FLASH="${CLAUDE_PLUGIN_OPTION_TIER_FLASH:-Gemini 3.8 Flash (High)}"
+export CLAUDE_PLUGIN_OPTION_TIER_FLASH_LO="${CLAUDE_PLUGIN_OPTION_TIER_FLASH_LO:-Gemini 3.8 Flash (Low)}"
+exec "$ver_dir/scripts/agy-delegate.sh" "$@"
