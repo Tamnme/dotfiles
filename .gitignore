@@ -9,6 +9,7 @@ conductor
 # Claude: claude.ai-synced skills, local app bundle
 AI/skills/synced/
 AI/tools/Lesson.app/
+.agents/
 # Omarchy (Arch-only) skills, linked locally
 AI/skills/omarchy
 AI/skills/diagnose-crash
@@ -21,3 +22,11 @@ AI/hooks/herdr-agent-state.sh
 
 # Python bytecode (Hermes plugins)
 __pycache__/
+
+# Untracked on main (6c89e2a/f64b5fe) but still live via ~/.claude symlinks on this machine
+AI/CLAUDE.md
+AI/RTK.md
+AI/settings.json
+AI/mcp-parked.md
+AI/rules/
+AI/tools/

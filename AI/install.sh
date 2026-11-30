@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Link Claude Code & Antigravity (agy) config from this repo into $HOME,
-# stage adapted skills/plugins, then install Claude Code marketplace plugins.
-# Pass --agy-only to link/stage local configs without running network `claude plugin install`.
-# Pass --refresh-marketplace to re-copy marketplace-kit skills from ~/.claude/plugins/cache.
-# Idempotent. First run on a machine with existing real config adopts it into
-# the repo if the repo has no copy, otherwise moves it aside to *.pre-dotfiles.
+# Link authored AI harness config (Claude Code, Pi) from this repo into $HOME.
+# Offline and idempotent. Third-party packages/plugins/skills are installed via AI/BOOTSTRAP.md.
+# First run on a machine with existing real config adopts it into the repo if the repo has no copy,
+# otherwise moves it aside to *.pre-dotfiles.<ts>.
+# Also stages Antigravity (agy) plugins and Hermes extras.
+# Pass --agy-only to skip network `claude plugin install`; --refresh-marketplace to re-copy marketplace-kit skills.
 set -euo pipefail
 AI="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(dirname "$AI")"
@@ -38,10 +38,16 @@ latest_ver_dir() { # latest_ver_dir <base_dir> [use_mtime]
 }
 
 mkdir -p "$HOME/.claude"
-for f in CLAUDE.md RTK.md settings.json agents rules tools skills commands hooks; do
+for f in agents skills commands hooks; do
   link "$AI/$f" "$HOME/.claude/$f"
 done
-link "$REPO/.agents" "$HOME/.agents" # skills CLI installs; ~/.claude/skills/* link here relatively
+
+mkdir -p "$HOME/.pi/agent"
+link "$AI/commands" "$HOME/.pi/agent/prompts"
+link "$AI/skills" "$HOME/.pi/agent/skills"
+for f in settings.json mcp.json asterisk-tui.json extensions agents; do
+  link "$AI/pi/$f" "$HOME/.pi/agent/$f"
+done
 
 # --- Stage & link Antigravity (agy) plugins ---
 CACHE="$HOME/.claude/plugins/cache"

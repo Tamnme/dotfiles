@@ -61,7 +61,7 @@ Use the `--impure` flag with `nix` commands to enable this detection.
    ```bash
    HOSTNAME=$(hostname -s) darwin-rebuild switch --flake . --impure
    ```
-4. Claude Code & Antigravity (`agy`): `AI/install.sh` (or `AI/install.sh --agy-only` to skip network Claude plugin installs). Links `~/.claude/*`, `~/.agents`, and `~/.gemini/config/plugins/{dotfiles-kit,marketplace-kit,docs-and-diagrams}` into this repo and installs plugins. Not synced: credentials, `settings.local.json`, history, memory.
+4. AI harnesses (Claude Code, Pi, Antigravity, etc.): run `AI/install.sh` (symlinks authored config into `~/.claude/*` and `~/.pi/agent/*`), then feed `AI/BOOTSTRAP.md` to your agent to install third-party packages/skills/MCPs for your harness, and `/login`. Not synced: credentials (`auth.json`), `models.json`, `settings.local.json`, `trust.json`, history, sessions, memory. On Linux, `AI/install.sh --agy-only` also links Antigravity plugins into `~/.gemini/config/plugins/` without network Claude plugin installs.
 
 ### Fish Shell Setup
 After `darwin-rebuild switch` installs fish via Homebrew, finish the per-user setup:
