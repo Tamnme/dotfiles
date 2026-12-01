@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Link authored AI harness config (Claude Code, Pi) from this repo into $HOME.
+# Link authored AI harness config (Claude Code, Pi, OMP) from this repo into $HOME.
 # Offline and idempotent. Third-party packages/plugins/skills are installed via AI/BOOTSTRAP.md.
 # First run on a machine with existing real config adopts it into the repo if the repo has no copy,
 # otherwise moves it aside to *.pre-dotfiles.<ts>.
@@ -27,4 +27,11 @@ link "$AI/commands" "$HOME/.pi/agent/prompts"
 link "$AI/skills" "$HOME/.pi/agent/skills"
 for f in settings.json mcp.json asterisk-tui.json extensions agents; do
   link "$AI/pi/$f" "$HOME/.pi/agent/$f"
+done
+
+mkdir -p "$HOME/.omp/agent"
+link "$AI/commands" "$HOME/.omp/agent/commands"
+link "$AI/skills" "$HOME/.omp/agent/skills"
+for f in agents config.yml mcp.json; do
+  link "$AI/omp/$f" "$HOME/.omp/agent/$f"
 done
