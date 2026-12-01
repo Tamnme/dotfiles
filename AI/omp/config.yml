@@ -1,5 +1,5 @@
 modelRoles:
-  default: antigravity-acp/gemini-4-neon:medium
+  default: antigravity/gemini-4-neon:medium
   smol: magpie/cloudaz-omnirouter/claude/claude-haiku-5-5:low
   slow: magpie/cloudaz-omnirouter/claude/claude-opus-5-5:medium
 symbolPreset: nerd

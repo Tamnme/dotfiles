@@ -1,0 +1,30 @@
+{
+	"name": "omp-antigravity-bridge",
+	"version": "0.1.0",
+	"description": "Thin TOS-clean OMP extension wrapping Google's official Antigravity CLI (agy acp UI wrapper + AskAntigravity headless tool)",
+	"type": "module",
+	"license": "MIT",
+	"omp": {
+		"extensions": ["./src/index.ts"]
+	},
+	"upstream": {
+		"repo": "EstebanForge/pi-extensions",
+		"path": "packages/pi-antigravity-bridge",
+		"version": "1.17.2",
+		"sha": "28b0a52605013ad31943ed352ed76c8e06ae61ed"
+	},
+	"scripts": {
+		"check": "tsc --noEmit",
+		"upstream": "bun scripts/check-upstream.ts"
+	},
+	"dependencies": {
+		"@agentclientprotocol/sdk": "2.5.0",
+		"@sinclair/typebox": "^0.34.0"
+	},
+	"devDependencies": {
+		"@oh-my-pi/pi-ai": "19.4.0",
+		"@oh-my-pi/pi-coding-agent": "19.4.0",
+		"@types/bun": "latest",
+		"typescript": "latest"
+	}
+}
