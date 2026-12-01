@@ -59,7 +59,7 @@ Add marketplaces from `AI/settings.json` (`extraKnownMarketplaces`) and install 
 ### 3. Harness-specific install commands
 
 - **Pi**: `jq -r '.packages[]' AI/pi/settings.json | while read -r p; do pi install "$p"; done`
-- **OMP (Oh My Pi)**: `AI/install.sh` links `commands/`, `skills/`, and `AI/omp/{agents,config.yml,mcp.json}` into `~/.omp/agent/`. Install optional OMP plugins (e.g. `omp-antigravity` in `~/.omp/plugins/`) and `donsetch` (`brew tap dondai44423/donsetch && brew install donsetch`). For Context7 MCP auth, set `CONTEXT7_API_KEY` or store it in macOS Keychain: `security add-generic-password -U -s context7-api-key -a "$USER" -w "<key>"`.
+- **OMP (Oh My Pi)**: `AI/install.sh` links `commands/`, `skills/`, and `AI/omp/{agents,config.yml,mcp.json}` into `~/.omp/agent/`. Install the local Antigravity bridge (`cd AI/omp/extensions/antigravity-bridge && bun install && omp plugin install "$(pwd)"`) and `donsetch` (`brew tap dondai44423/donsetch && brew install donsetch`). For Context7 MCP auth, set `CONTEXT7_API_KEY` or store it in macOS Keychain: `security add-generic-password -U -s context7-api-key -a "$USER" -w "<key>"`.
 - **Claude Code**: register marketplaces from `AI/settings.json` with `claude plugin marketplace add`, then install each enabled plugin with `claude plugin install`. (Clone `https://github.com/anthropics/claude-code-playground.git` to `~/.claude/plugins/local/claude-code-playground` for `blast-radius`.)
 - **Antigravity (`agy`)**: `agy plugin import claude` (disable `claude-hud` and `antigravity` if imported).
 - **Other harnesses**: use `npx skills add <owner/repo>` for Agent Skills repositories, and register MCP servers (`context-mode`, `donsetch`, `drawio`, `fats`) in your harness's MCP config.
