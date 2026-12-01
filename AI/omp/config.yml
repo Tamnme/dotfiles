@@ -1,0 +1,28 @@
+modelRoles:
+  default: antigravity-acp/gemini-4-neon:medium
+  smol: magpie/cloudaz-omnirouter/claude/claude-haiku-5-5:low
+  slow: magpie/cloudaz-omnirouter/claude/claude-opus-5-5:medium
+symbolPreset: nerd
+composer:
+  shape: claude
+  tokenRate: true
+display:
+  showTokenUsage: true
+  showTurnTime: true
+  cacheMissMarker: true
+terminal:
+  showProgress: true
+bash:
+  gitGuard: true
+task:
+  enableEffort: true
+  showResolvedModelBadge: true
+theme:
+  dark: titanium
+update:
+  auto: false
+setupVersion: 3
+statusLine:
+  preset: compact
+autolearn:
+  enabled: true

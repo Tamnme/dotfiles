@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+  "mcpServers": {
+    "drawio": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "@next-ai-drawio/mcp-server@latest"
+      ],
+      "cwd": "${HOME}"
+    },
+    "donsetch": {
+      "type": "stdio",
+      "command": "donsetch",
+      "args": [
+        "mcp",
+        "--supervised"
+      ],
+      "cwd": "${HOME}"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "Authorization": "!k=\"${CONTEXT7_API_KEY:-$(security find-generic-password -s context7-api-key -w 2>/dev/null)}\"; [ -n \"$k\" ] && printf 'Bearer %s' \"$k\""
+      }
+    }
+  }
+}
