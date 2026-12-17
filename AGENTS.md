@@ -9,7 +9,7 @@ This guide covers the repository. Personal agent instructions stay outside it.
 | Change AI harness links or check Pi skill ownership | [AI deployment](AI/CONTEXT.md) |
 | Provision third-party agent tools | [Bootstrap guide](AI/BOOTSTRAP.md) |
 | Maintain project context or hand off work | [Shared ICM policy](AI/policies/icm.md) |
-| Resume the ICM pilot | [Pilot plan and next check](docs/superpowers/plans/2026-12-17-icm-architecture.md) |
+| Resume the ICM pilot | [PR #12: validation results and remaining checks](https://github.com/Tamnme/dotfiles/pull/12) |
 
 Before relying on a plan, compare its scope with the current branch, Git status
 and actual files. If several plans fit, ask which task to resume.
