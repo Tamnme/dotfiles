@@ -31,6 +31,11 @@ for f in rtk subagents-welcome; do
   link "$AI/pi/extensions/$f.ts" "$pi/extensions/$f.ts"
 done
 for f in docx-consulting-layout humanizer simple-english source-research vi-tech-doc-voice; do
+  # Only absent sources are optional. Broken links and partial installs fail preflight.
+  if [[ ! -e $AI/skills/$f && ! -L $AI/skills/$f && ! ( -L $pi/skills/$f && ! -e $pi/skills/$f ) ]]; then
+    printf 'SKIP %s (optional source absent)\n' "$AI/skills/$f"
+    continue
+  fi
   link "$AI/skills/$f" "$pi/skills/$f" "$AI/skills/$f/SKILL.md"
 done
 link "$AI/skills/icm-architect" "$HOME/.agents/skills/icm-architect" "$AI/skills/icm-architect/SKILL.md"

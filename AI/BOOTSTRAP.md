@@ -8,11 +8,15 @@ You are setting up the user's AI coding environment from `dotfiles/AI/`.
 
 ### 1. Link authored config (already in this repo)
 
-Run `AI/install.sh` first. It is offline and symlink-only:
-- Shared assets at `AI/`: `CLAUDE.md`, `RTK.md`, `rules/`, `hooks/`, `commands/`, `tools/`, custom `skills/`
-- Pi adapter at `AI/pi/`: `settings.json`, `mcp.json`, `asterisk-tui.json`, `extensions/`, `agents/`
-- OMP adapter at `AI/omp/`: `config.yml`, `mcp.json`, `agents/`
-- Claude Code config at `AI/settings.json`
+From the repository root, initialize the pinned skill with `git submodule update --init AI/skills/icm-architect`. Preview with `bash AI/install.sh --dry-run`, then run `bash AI/install.sh`. Resolve conflicts manually; the installer does not replace existing files.
+
+The installer links Claude and OMP assets, individual Pi agents and extensions, and the shared ICM skill. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally.
+
+Optional Pi skills are not bundled. Missing sources print SKIP and leave independently installed skills alone. To use the managed links, put each trusted skill under `AI/skills/<name>/SKILL.md` and rerun the installer:
+- `humanizer`: upstream `blader/humanizer` (see below).
+- `simple-english`, `source-research`, `vi-tech-doc-voice`, `docx-consulting-layout`: supply separately from your own trusted copies. Restore the layout skill’s package dependencies before generating documents.
+
+A successful base install does not guarantee those writing workflows are available. An incomplete source or dangling Pi link blocks preflight.
 
 If you are running on a **different harness** not covered by `AI/install.sh`, inspect your harness's config directory and symlink or adapt the shared `AI/` assets (`CLAUDE.md`/`AGENTS.md`, `commands/` -> prompts, `skills/` -> skills, `rules/`, `tools/`) without duplicating files.
 

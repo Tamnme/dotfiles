@@ -61,4 +61,19 @@ if grep -q PENDING "$root/log"; then exit 1; fi
 unlink "$pi/asterisk-tui.json"
 run
 [[ -f "$pi/asterisk-tui.json" && ! -L "$pi/asterisk-tui.json" ]]
+# A clean checkout has none of the locally installed skills.
+export HOME="$root/fresh"
+for skill in humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
+  mv "$ai/skills/$skill" "$root/$skill"
+done
+run || { echo 'absent optional skills blocked installation'; exit 1; }
+[[ $(grep -c '^SKIP ' "$root/log") == 5 && -L "$HOME/.agents/skills/icm-architect" ]]
+mkdir "$ai/skills/humanizer"
+if run --dry-run; then echo 'incomplete local skill accepted'; exit 1; fi
+touch "$ai/skills/humanizer/SKILL.md"
+run
+[[ -L "$HOME/.pi/agent/skills/humanizer" ]]
+unlink "$HOME/.pi/agent/skills/humanizer"
+mkdir "$HOME/.pi/agent/skills/humanizer"
+if run; then echo 'conflicting local skill accepted'; exit 1; fi
 echo 'Installer fixture checks passed'
