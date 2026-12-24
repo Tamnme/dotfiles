@@ -4,13 +4,13 @@ root=$(mktemp -d)
 trap 'rm -rf -- "$root"' EXIT
 export HOME="$root/test home"
 ai="$root/AI"
-mkdir -p "$HOME" "$ai"/{agents,commands,hooks,skills,pi/{agents,extensions},omp/agents}
+mkdir -p "$HOME" "$ai"/{agents,commands,hooks,skills,pi/{agents,extensions}}
 cp "$(dirname "$0")/install.sh" "$ai/"
-for skill in icm-architect humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
+for skill in icm-architect diagram-style humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
   mkdir -p "$ai/skills/$skill"
   touch "$ai/skills/$skill/SKILL.md"
 done
-touch "$ai"/pi/{settings.json,mcp.json,asterisk-tui.json} "$ai"/omp/{config.yml,mcp.json}
+touch "$ai"/pi/{settings.json,mcp.json,asterisk-tui.json}
 touch "$ai"/pi/agents/{implementer,planner,researcher,scout,spec-reviewer,standards-reviewer,writer}.md
 touch "$ai"/pi/extensions/{rtk,subagents-welcome}.ts
 run() { bash "$ai/install.sh" "$@" > "$root/log" 2>&1; }
@@ -52,7 +52,7 @@ run
 echo local > "$pi/settings.json"
 echo private > "$pi/mcp.json"
 [[ -L "$pi/agents/writer.md" && -L "$pi/extensions/rtk.ts" && -L "$pi/skills/humanizer" ]]
-[[ -L "$HOME/.agents/skills/icm-architect" && -L "$HOME/.omp/agent/skills" && -L "$HOME/.claude/hooks" ]]
+[[ -L "$HOME/.agents/skills/icm-architect" && -L "$HOME/.claude/hooks" ]]
 [[ $(<"$pi/extensions/local.ts") == local && ! -L "$pi/extensions" ]]
 run
 if grep -q PENDING "$root/log"; then exit 1; fi
@@ -63,11 +63,11 @@ run
 [[ -f "$pi/asterisk-tui.json" && ! -L "$pi/asterisk-tui.json" ]]
 # A clean checkout has none of the locally installed skills.
 export HOME="$root/fresh"
-for skill in humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
+for skill in diagram-style humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
   mv "$ai/skills/$skill" "$root/$skill"
 done
 run || { echo 'absent optional skills blocked installation'; exit 1; }
-[[ $(grep -c '^SKIP ' "$root/log") == 5 && -L "$HOME/.agents/skills/icm-architect" ]]
+[[ $(grep -c '^SKIP ' "$root/log") == 6 && -L "$HOME/.agents/skills/icm-architect" ]]
 mkdir "$ai/skills/humanizer"
 if run --dry-run; then echo 'incomplete local skill accepted'; exit 1; fi
 touch "$ai/skills/humanizer/SKILL.md"

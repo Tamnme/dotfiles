@@ -10,11 +10,11 @@ You are setting up the user's AI coding environment from `dotfiles/AI/`.
 
 From the repository root, initialize the pinned skill with `git submodule update --init AI/skills/icm-architect`. Preview with `bash AI/install.sh --dry-run`, then run `bash AI/install.sh`. Resolve conflicts manually; the installer does not replace existing files.
 
-The installer links Claude and OMP assets, individual Pi agents and extensions, and the shared ICM skill. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally.
+The installer links Claude assets, individual Pi agents and extensions, and the shared ICM skill. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally.
 
 Optional Pi skills are not bundled. Missing sources print SKIP and leave independently installed skills alone. To use the managed links, put each trusted skill under `AI/skills/<name>/SKILL.md` and rerun the installer:
 - `humanizer`: upstream `blader/humanizer` (see below).
-- `simple-english`, `source-research`, `vi-tech-doc-voice`, `docx-consulting-layout`: supply separately from your own trusted copies. Restore the layout skill’s package dependencies before generating documents.
+- `diagram-style`, `simple-english`, `source-research`, `vi-tech-doc-voice`, `docx-consulting-layout`: supply separately from your own trusted copies. Restore the layout skill’s package dependencies before generating documents.
 
 A successful base install does not guarantee those writing workflows are available. An incomplete source or dangling Pi link blocks preflight.
 
@@ -63,7 +63,6 @@ Add marketplaces from `AI/settings.json` (`extraKnownMarketplaces`) and install 
 ### 3. Harness-specific install commands
 
 - **Pi**: `jq -r '.packages[]' AI/pi/settings.json | while read -r p; do pi install "$p"; done`
-- **OMP (Oh My Pi)**: `AI/install.sh` links `commands/`, `skills/`, and `AI/omp/{agents,config.yml,mcp.json}` into `~/.omp/agent/`. Install the local Antigravity bridge (`cd AI/omp/extensions/antigravity-bridge && bun install && omp plugin install "$(pwd)"`) and `donsetch` (`brew tap dondai44423/donsetch && brew install donsetch`). For Context7 MCP auth, set `CONTEXT7_API_KEY` or store it in macOS Keychain: `security add-generic-password -U -s context7-api-key -a "$USER" -w "<key>"`.
 - **Claude Code**: register marketplaces from `AI/settings.json` with `claude plugin marketplace add`, then install each enabled plugin with `claude plugin install`. (Clone `https://github.com/anthropics/claude-code-playground.git` to `~/.claude/plugins/local/claude-code-playground` for `blast-radius`.)
 - **Antigravity (`agy`)**: `agy plugin import claude` (disable `claude-hud` and `antigravity` if imported).
 - **Other harnesses**: use `npx skills add <owner/repo>` for Agent Skills repositories, and register MCP servers (`context-mode`, `donsetch`, `drawio`, `fats`) in your harness's MCP config.

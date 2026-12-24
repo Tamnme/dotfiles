@@ -30,7 +30,7 @@ done
 for f in rtk subagents-welcome; do
   link "$AI/pi/extensions/$f.ts" "$pi/extensions/$f.ts"
 done
-for f in docx-consulting-layout humanizer simple-english source-research vi-tech-doc-voice; do
+for f in diagram-style docx-consulting-layout humanizer simple-english source-research vi-tech-doc-voice; do
   # Only absent sources are optional. Broken links and partial installs fail preflight.
   if [[ ! -e $AI/skills/$f && ! -L $AI/skills/$f && ! ( -L $pi/skills/$f && ! -e $pi/skills/$f ) ]]; then
     printf 'SKIP %s (optional source absent)\n' "$AI/skills/$f"
@@ -39,12 +39,6 @@ for f in docx-consulting-layout humanizer simple-english source-research vi-tech
   link "$AI/skills/$f" "$pi/skills/$f" "$AI/skills/$f/SKILL.md"
 done
 link "$AI/skills/icm-architect" "$HOME/.agents/skills/icm-architect" "$AI/skills/icm-architect/SKILL.md"
-
-link "$AI/commands" "$HOME/.omp/agent/commands"
-link "$AI/skills" "$HOME/.omp/agent/skills"
-for f in agents config.yml mcp.json; do
-  link "$AI/omp/$f" "$HOME/.omp/agent/$f"
-done
 
 classify() {
   local src=$1 dst=$2 required=$3 parent=${2%/*}
