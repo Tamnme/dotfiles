@@ -1,0 +1,17 @@
+%%{init: {
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Arial, sans-serif",
+    "fontSize": "13px",
+    "primaryColor": "#E8F0FE",
+    "primaryTextColor": "#202124",
+    "primaryBorderColor": "#1A73E8",
+    "secondaryColor": "#F8F9FA",
+    "secondaryTextColor": "#3C4043",
+    "secondaryBorderColor": "#DADCE0",
+    "tertiaryColor": "#FFFFFF",
+    "lineColor": "#5F6368",
+    "clusterBkg": "#F8F9FA",
+    "clusterBorder": "#174EA6"
+  }
+}}%%

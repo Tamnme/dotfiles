@@ -63,11 +63,11 @@ run
 [[ -f "$pi/asterisk-tui.json" && ! -L "$pi/asterisk-tui.json" ]]
 # A clean checkout has none of the locally installed skills.
 export HOME="$root/fresh"
-for skill in diagram-style humanizer docx-consulting-layout simple-english source-research vi-tech-doc-voice; do
+for skill in humanizer simple-english source-research; do
   mv "$ai/skills/$skill" "$root/$skill"
 done
 run || { echo 'absent optional skills blocked installation'; exit 1; }
-[[ $(grep -c '^SKIP ' "$root/log") == 6 && -L "$HOME/.agents/skills/icm-architect" ]]
+[[ $(grep -c '^SKIP ' "$root/log") == 3 && -L "$HOME/.agents/skills/icm-architect" && -L "$HOME/.pi/agent/skills/diagram-style" ]]
 mkdir "$ai/skills/humanizer"
 if run --dry-run; then echo 'incomplete local skill accepted'; exit 1; fi
 touch "$ai/skills/humanizer/SKILL.md"

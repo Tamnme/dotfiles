@@ -10,11 +10,11 @@ You are setting up the user's AI coding environment from `dotfiles/AI/`.
 
 From the repository root, initialize the pinned skill with `git submodule update --init AI/skills/icm-architect`. Preview with `bash AI/install.sh --dry-run`, then run `bash AI/install.sh`. Resolve conflicts manually; the installer does not replace existing files.
 
-The installer links Claude assets, individual Pi agents and extensions, and the shared ICM skill. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally.
+The installer links Claude assets, individual Pi agents, extensions, bundled custom skills (`diagram-style`, `docx-consulting-layout`, `vi-tech-doc-voice`), and the shared ICM skill. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally. Run `npm install` in `AI/skills/docx-consulting-layout/` before generating `.docx` deliverables.
 
 Optional Pi skills are not bundled. Missing sources print SKIP and leave independently installed skills alone. To use the managed links, put each trusted skill under `AI/skills/<name>/SKILL.md` and rerun the installer:
 - `humanizer`: upstream `blader/humanizer` (see below).
-- `diagram-style`, `simple-english`, `source-research`, `vi-tech-doc-voice`, `docx-consulting-layout`: supply separately from your own trusted copies. Restore the layout skill’s package dependencies before generating documents.
+- `simple-english`, `source-research`: supply separately from your own trusted copies.
 
 A successful base install does not guarantee those writing workflows are available. An incomplete source or dangling Pi link blocks preflight.
 
