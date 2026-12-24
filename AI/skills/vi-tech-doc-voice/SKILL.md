@@ -1,10 +1,9 @@
 ---
 name: vi-tech-doc-voice
 description: |
-  Write and edit Vietnamese enterprise technical documents (architecture proposals,
-  advisory briefs, HLD/LLD specs, security baselines, governance docs) in a formal,
-  structured, audit-ready Vietnamese consulting voice. Use whenever drafting,
-  translating, or polishing Vietnamese technical documentation.
+  Use when drafting, translating, or editing Vietnamese enterprise technical documents
+  (architecture proposals, advisory briefs, HLD/LLD specs, security baselines, governance
+  docs) in a formal, structured, audit-ready Vietnamese consulting voice.
 ---
 
 # Vietnamese Technical Document Voice
@@ -128,36 +127,14 @@ Choose the document mode that matches the task:
   `dễ dàng`, `mạnh mẽ vượt bậc`. Replace with concrete controls, numbers, or limits.
 - **No casual register:** Avoid `mình`, `chúng ta`, `bạn`, `cực kỳ`, `rất hay`.
 
-## 6. Reference Voice Samples
+## 6. Bundled References & Editing Workflow
 
-Match the cadence, terminology mix, and density of these samples:
-
-### Sample A — Architecture overview (bold lead-in bullets)
-> Kiến trúc Landing Zone đề xuất được thiết kế theo nguyên lý Phòng thủ theo chiều sâu (Defense-in-Depth), bao gồm 5 lớp kiến trúc cốt lõi vận hành đồng bộ:
->
-> * **Lớp Định danh & Kiểm soát Truy cập (Identity & Access Plane):** Thiết lập cơ chế liên kết danh tính một chiều giữa Microsoft Entra ID và tenant Cloud Identity thông qua giao thức SCIM 2.0 và SAML 2.0 SSO; kiểm soát quyền hạn theo mô hình Split-PAM nhằm loại bỏ hoàn toàn các quyền quản trị thường trực có rủi ro cao.
-> * **Lớp An toàn Dữ liệu & Mật mã (Security & Data Plane):** Tập trung hóa quản lý khóa mật mã (Cloud KMS CMEK), dịch vụ quản lý bí mật (Secret Manager) và trung tâm nhật ký kiểm toán bất biến (WORM); thiết lập phân vùng DataBunker (`prj-c-backup`) với cơ chế khóa vĩnh viễn (Permanent Vault Lock) chống mã độc tống tiền.
-
-### Sample B — Preventive controls & exception rule
-> * **Kiểm soát chặt chẽ ngoại lệ Public IP:** Áp dụng lệnh cấm gán Public IP `constraints/compute.vmExternalIpAccess` tại gốc Organization; ngoại lệ duy nhất được cấp qua Resource Manager Tag đã qua thẩm định an ninh chỉ dành riêng cho các giao diện mạng kết nối Internet hợp lệ của tường lửa và Cloud NAT tại `prj-infra-prod` và `prj-infra-nonprod`.
-> * **Thiết lập cơ chế chặn mặc định khi gặp sự cố (Fail-Closed):** Tuyệt đối không thiết lập bất kỳ tuyến định tuyến dự phòng nào cho phép lưu lượng đi vòng qua cụm thiết bị kiểm tra an ninh; mọi luồng vi phạm đều bị chặn theo nguyên tắc Fail-Closed.
-
-### Sample C — Governance & lifecycle procedure
-> Mọi chính sách Org Policy mới đều bắt buộc chạy thử Dry-Run (từ 7 đến 14 ngày đối với hệ thống đang vận hành), rà soát các bản ghi Policy Denied tại `prj-c-sec`, chuẩn hóa cấu hình chưa tương thích trước khi chuyển sang chế độ Enforce và thực hiện Kiểm thử kịch bản bị chặn / từ chối (Negative Tests) để nghiệm thu.
->
-> Quy trình thu hồi tài nguyên áp dụng Thời gian chờ (Cooling-off) tối thiểu 30 ngày trước khi xóa vĩnh viễn; trong suốt giai đoạn Cooling-off, toàn bộ quyền ghi trên phân vùng bị vô hiệu hóa để ngăn ngừa mất mát dữ liệu do sai sót vận hành.
-
-### Sample D — Advisory verdict, caveat callout & decision criteria
-> **Có — Nền tảng PAM hỗ trợ chính thức và đầy đủ trên Google Cloud bằng Workload Identity Federation (WIF) không cần SA Key tĩnh.** Mọi kết nối khám phá và cấp quyền tạm thời đều xác thực qua WIF với thời lượng phiên giới hạn.
->
-> > **LƯU Ý:** Kết nối hiện **không hỗ trợ gắn cấp Folder riêng lẻ**, **bắt buộc onboard toàn bộ GCP Organization** cho mô-đun Control Plane, và **chưa hỗ trợ thêm/gỡ lẻ capability** mà không kết nối lại Organization.
->
-> * **Chọn PAM đa đám mây tập trung** nếu tổ chức đã có bản quyền sẵn cho AWS/Azure/On-prem và cần một cổng yêu cầu duy nhất kèm ghi hình phiên Console.
-> * **Chọn Google Cloud Native PAM** (hoặc kết hợp Native PAM cho Control Plane + PAM bên thứ ba cho VM/DB) nếu ưu tiên khai thác sâu IAM Conditions theo Tag, độ trễ thấp và tối ưu chi phí bản quyền.
-
-## 7. Editing Workflow
+- **Voice samples:** Read `references/voice-samples.md` (Samples A–D) to match cadence,
+  terminology mix, and density before drafting or polishing. Add new domain-specific
+  samples or glossaries under `references/` rather than expanding `SKILL.md`.
 
 1. Identify the document mode (HLD / Blueprint vs. Advisory / Executive Brief).
-2. Draft the document following Sections 1–6 above.
-3. Run a final pass using the `humanizer` skill, using Section 6 as the voice sample so
-   AI tells are removed without diluting technical precision or formal register.
+2. Read `references/voice-samples.md` and draft the document following Sections 1–5.
+3. Run a final pass using the `humanizer` skill with `references/voice-samples.md` as
+   the voice sample so AI tells are removed without diluting technical precision or
+   formal register.
