@@ -1,5 +1,4 @@
 // RTK Pi extension — rewrites bash commands to use rtk for token savings.
-// Shared with Oh My Pi (OMP) — OMP loads this same file via its legacy-pi-compat layer.
 // Requires: rtk >= 0.23.0 in PATH.
 //
 // This is a thin delegating extension: all rewrite logic lives in `rtk rewrite`,
@@ -61,7 +60,6 @@ type StatusContext = {
 // Register before the async version probe so a host cannot miss the handler
 // while the probe is in flight. If session_start happens first, retain its
 // context and apply the status as soon as the probe reports a failure.
-// pi.notify is intentionally not used — OMP wipes it on the initial render.
 function registerRtkUnavailableNotice(pi: ExtensionAPI) {
   let reason: string | undefined
   let sessionContext: StatusContext | undefined

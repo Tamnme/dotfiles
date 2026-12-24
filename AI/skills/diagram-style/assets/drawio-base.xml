@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-21T00:00:00.000Z" agent="diagram-style" version="24.0.0" type="device">
+  <diagram id="arch-base" name="Architecture">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="layer-zones" value="Zones" parent="0" />
+        <mxCell id="layer-components" value="Components" parent="0" />
+        <mxCell id="layer-edges" value="Edges" parent="0" />
+        <mxCell id="zone-example" value="Trust Zone / Boundary" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#F8F9FA;strokeColor=#174EA6;dashed=1;dashPattern=6 4;fontFamily=Arial;fontSize=11;fontStyle=1;fontColor=#174EA6;" vertex="1" parent="layer-zones">
+          <mxGeometry x="80" y="80" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="node-primary" value="&lt;b&gt;Primary Service&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5F6368&quot; style=&quot;font-size:9px&quot;&gt;HTTPS / 443&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E8F0FE;strokeColor=#1A73E8;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#202124;" vertex="1" parent="layer-components">
+          <mxGeometry x="120" y="150" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="node-secondary" value="&lt;b&gt;Data Store&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5F6368&quot; style=&quot;font-size:9px&quot;&gt;TLS 1.3&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#DADCE0;strokeWidth=1.5;fontFamily=Arial;fontSize=11;fontColor=#202124;" vertex="1" parent="layer-components">
+          <mxGeometry x="330" y="150" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="SQL / 5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1A73E8;strokeWidth=1.5;fontFamily=Consolas;fontSize=9;fontColor=#3C4043;labelBackgroundColor=#FFFFFF;" edge="1" parent="layer-edges" source="node-primary" target="node-secondary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
