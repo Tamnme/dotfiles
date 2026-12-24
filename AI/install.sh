@@ -15,15 +15,29 @@ link() {
   destinations+=("$2")
   requirements+=("${3:-$1}")
 }
-for f in agents skills commands hooks; do
-  link "$AI/$f" "$HOME/.claude/$f"
+
+claude="$HOME/.claude"
+# Link individual repo-owned items so third-party/local files in ~/.claude stay outside git.
+for f in architect.md engineering-devops-automator.md engineering-git-workflow-master.md engineering-prompt-engineer.md implementer.md; do
+  link "$AI/agents/$f" "$claude/agents/$f"
+done
+for f in retro.md update-doc.md; do
+  link "$AI/commands/$f" "$claude/commands/$f"
+done
+for f in context-mode-cache-heal.mjs shell-guard.sh; do
+  link "$AI/hooks/$f" "$claude/hooks/$f"
+done
+for f in consensus debate diagram-style docx-consulting-layout icm-architect prd-and-plan vi-tech-doc-voice; do
+  link "$AI/skills/$f" "$claude/skills/$f" "$AI/skills/$f/SKILL.md"
 done
 
 pi="$HOME/.pi/agent"
-link "$AI/commands" "$pi/prompts"
 # Pi writes runtime state into these files. Copy once, never synchronize.
 seeds=(settings.json asterisk-tui.json)
 # Pi also owns local and package-installed items in these directories.
+for f in retro.md update-doc.md; do
+  link "$AI/commands/$f" "$pi/prompts/$f"
+done
 for f in implementer planner researcher scout spec-reviewer standards-reviewer writer; do
   link "$AI/pi/agents/$f.md" "$pi/agents/$f.md"
 done
@@ -52,8 +66,8 @@ classify() {
   elif [[ -e $dst || -L $dst ]]; then
     echo CONFLICT
   else
-    while [[ ! -d $parent ]]; do
-      if [[ -L $parent || -e $parent || $parent == / || -z $parent ]]; then
+    while [[ $parent != "$HOME" && $parent != / && -n $parent ]]; do
+      if [[ -L $parent || ( -e $parent && ! -d $parent ) ]]; then
         echo CONFLICT
         return
       fi
