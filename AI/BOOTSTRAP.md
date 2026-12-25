@@ -8,9 +8,9 @@ You are setting up the user's AI coding environment from `dotfiles/AI/`.
 
 ### 1. Link authored config (already in this repo)
 
-From the repository root, initialize the pinned skill with `git submodule update --init AI/skills/icm-architect`. Preview with `bash AI/install.sh --dry-run`, then run `bash AI/install.sh`. Resolve conflicts manually; the installer does not replace existing files.
+Preview with `bash AI/install.sh --dry-run`, then run `bash AI/install.sh`. Resolve conflicts manually; the installer does not replace existing files.
 
-The installer links individual repo-owned items (never whole directories) for Claude Code (`agents/`, `commands/`, `hooks/`, `skills/`), Pi (`prompts/`, `agents/`, `extensions/`, bundled custom skills `diagram-style`, `docx-consulting-layout`, `vi-tech-doc-voice`), and the shared ICM skill (`~/.agents/skills/icm-architect`), so third-party and local files in `~/.claude` and `~/.pi/agent` stay outside git. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally, and run `npm ci` in `AI/skills/docx-consulting-layout/` before generating `.docx` deliverables.
+The installer links individual repo-owned items (never whole directories) for Claude Code (`agents/`, `commands/`, `hooks/`, `skills/`), Pi (`prompts/`, `agents/`, `extensions/`, bundled custom skills `diagram-style`, `docx-consulting-layout`, `vi-tech-doc-voice`), so third-party and local files in `~/.claude` and `~/.pi/agent` stay outside git. It copies Pi settings and TUI defaults only when absent. Configure Pi MCP locally, and run `npm ci` in `AI/skills/docx-consulting-layout/` before generating `.docx` deliverables.
 
 Optional Pi skills are not bundled. Missing sources print SKIP and leave independently installed skills alone. To use the managed links, put each trusted skill under `AI/skills/<name>/SKILL.md` and rerun the installer:
 - `humanizer`: upstream `blader/humanizer` (see below).

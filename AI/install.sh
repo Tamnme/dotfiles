@@ -27,7 +27,7 @@ done
 for f in context-mode-cache-heal.mjs shell-guard.sh; do
   link "$AI/hooks/$f" "$claude/hooks/$f"
 done
-for f in consensus debate diagram-style docx-consulting-layout icm-architect prd-and-plan vi-tech-doc-voice; do
+for f in consensus debate diagram-style docx-consulting-layout prd-and-plan vi-tech-doc-voice; do
   link "$AI/skills/$f" "$claude/skills/$f" "$AI/skills/$f/SKILL.md"
 done
 
@@ -55,7 +55,6 @@ for f in humanizer simple-english source-research; do
   fi
   link "$AI/skills/$f" "$pi/skills/$f" "$AI/skills/$f/SKILL.md"
 done
-link "$AI/skills/icm-architect" "$HOME/.agents/skills/icm-architect" "$AI/skills/icm-architect/SKILL.md"
 
 classify() {
   local src=$1 dst=$2 required=$3 parent=${2%/*}
