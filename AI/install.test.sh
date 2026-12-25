@@ -6,7 +6,7 @@ export HOME="$root/test home"
 ai="$root/AI"
 mkdir -p "$HOME" "$ai"/{agents,commands,hooks,skills,pi/{agents,extensions}}
 cp "$(dirname "$0")/install.sh" "$ai/"
-for skill in consensus debate diagram-style docx-consulting-layout humanizer icm-architect prd-and-plan simple-english source-research vi-tech-doc-voice; do
+for skill in consensus debate diagram-style docx-consulting-layout humanizer prd-and-plan simple-english source-research vi-tech-doc-voice; do
   mkdir -p "$ai/skills/$skill"
   touch "$ai/skills/$skill/SKILL.md"
 done
@@ -45,10 +45,6 @@ unlink "$pi/prompts"
 ln -s "$ai/hooks" "$claude/hooks"
 blocked
 unlink "$claude/hooks"
-mv "$ai/skills/icm-architect/SKILL.md" "$root/skill"
-blocked
-grep -q 'MISSING.*icm-architect' "$root/log"
-mv "$root/skill" "$ai/skills/icm-architect/SKILL.md"
 echo baseline > "$ai/pi/settings.json"
 echo custom > "$pi/asterisk-tui.json"
 unlink "$ai/pi/mcp.json"
@@ -60,7 +56,7 @@ run
 echo local > "$pi/settings.json"
 echo private > "$pi/mcp.json"
 [[ -L "$pi/agents/writer.md" && -L "$pi/extensions/rtk.ts" && -L "$pi/skills/humanizer" && -L "$pi/prompts/retro.md" ]]
-[[ -L "$HOME/.agents/skills/icm-architect" && -L "$claude/hooks/shell-guard.sh" && -L "$claude/skills/consensus" ]]
+[[ -L "$claude/hooks/shell-guard.sh" && -L "$claude/skills/consensus" ]]
 [[ $(<"$pi/extensions/local.ts") == local && ! -L "$pi/extensions" ]]
 [[ $(<"$claude/skills/third-party.txt") == thirdparty && ! -L "$claude/skills" ]]
 run
@@ -75,7 +71,7 @@ for skill in humanizer simple-english source-research; do
   mv "$ai/skills/$skill" "$root/$skill"
 done
 run || { echo 'absent optional skills blocked installation'; exit 1; }
-[[ $(grep -c '^SKIP ' "$root/log") == 3 && -L "$HOME/.agents/skills/icm-architect" && -L "$HOME/.pi/agent/skills/diagram-style" && -L "$HOME/.claude/skills/diagram-style" ]]
+[[ $(grep -c '^SKIP ' "$root/log") == 3 && -L "$HOME/.pi/agent/skills/diagram-style" && -L "$HOME/.claude/skills/diagram-style" ]]
 mkdir "$ai/skills/humanizer"
 if run --dry-run; then echo 'incomplete local skill accepted'; exit 1; fi
 touch "$ai/skills/humanizer/SKILL.md"

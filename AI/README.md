@@ -41,7 +41,6 @@ AI/
     ├── debate/                 # Custom skill
     ├── diagram-style/          # Custom skill (architecture diagram styling)
     ├── docx-consulting-layout/ # Custom skill (run `npm ci` here before generating .docx)
-    ├── icm-architect/          # Git submodule (pinned)
     ├── prd-and-plan/           # Custom skill
     └── vi-tech-doc-voice/      # Custom skill (Vietnamese technical doc voice)
 ```
@@ -58,7 +57,6 @@ AI/
 | `AI/pi/extensions/<file>` | `~/.pi/agent/extensions/<file>` | Per-file symlink |
 | `AI/skills/{diagram-style,docx-consulting-layout,vi-tech-doc-voice}` | `~/.pi/agent/skills/<skill>` | Per-skill symlink (bundled) |
 | `AI/skills/{humanizer,simple-english,source-research}` | `~/.pi/agent/skills/<skill>` | Per-skill symlink (optional; `SKIP` if absent) |
-| `AI/skills/icm-architect` | `~/.agents/skills/icm-architect` | Per-skill symlink |
 | `AI/pi/{settings.json,asterisk-tui.json}` | `~/.pi/agent/<file>` | Seed once (copied only if absent) |
 
 ## Install Guide
@@ -68,16 +66,13 @@ AI/
 Run from the `dotfiles` repository root:
 
 ```bash
-# 1. Initialize pinned skill submodule
-git submodule update --init AI/skills/icm-architect
-
-# 2. Preview all planned links and seeds (makes no changes)
+# 1. Preview all planned links and seeds (makes no changes)
 bash AI/install.sh --dry-run
 
-# 3. Apply symlinks and initial Pi seeds
+# 2. Apply symlinks and initial Pi seeds
 bash AI/install.sh
 
-# 4. (Optional) Install Node dependencies for .docx generation
+# 3. (Optional) Install Node dependencies for .docx generation
 (cd AI/skills/docx-consulting-layout && npm ci)
 ```
 
